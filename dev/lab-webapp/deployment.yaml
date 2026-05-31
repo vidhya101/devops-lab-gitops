@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lab-webapp
+  namespace: dev
+  labels:
+    app: lab-webapp
+    version: v1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: lab-webapp
+  template:
+    metadata:
+      labels:
+        app: lab-webapp
+        version: v1
+    spec:
+      containers:
+      - name: webapp
+        image: nginx:1.25-alpine
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            cpu: "50m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
